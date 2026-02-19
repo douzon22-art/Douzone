@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[ForMe] 2026.01 Android User Data Report</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <style>
+      :root {
+        /* Brand Color Palette */
+        --brand-primary: #4480f0; /* Blue 500 */
+        --brand-secondary: #435f91; /* Blue 800 */
+        --brand-dark: #364d75; /* Blue 900 */
+        --brand-link: #3f66af; /* Blue 700 */
+        --brand-accent: #709ef3; /* Blue 400 */
+        --brand-bg-subtle: #c3d6fa; /* Blue 200 - used for borders */
+        --brand-bg-card: #e8f0fe; /* Blue 100 */
+        --brand-bg-page: #f4f8ff; /* Blue 50 */
+
+        /* Status Colors (Kept as requested) */
+        --danger: #dc2626;
+        --success: #16a34a;
+        --warning: #f59e0b;
+
+        /* Text Colors */
+        --text-main: #364d75; /* Using Blue 900 for main text for better contrast within brand */
+        --text-sub: #435f91; /* Using Blue 800 for sub text */
+
+        /* Overriding Pico CSS Variables where necessary */
+        --primary: var(--brand-primary);
+        --background-color: var(--brand-bg-page);
+        --card-background-color: #ffffff;
+      }
+
+      body {
+        font-family: 'Noto Sans KR', sans-serif;
+        max-width: 210mm; /* A4 width */
+        margin: 0 auto;
+        padding: 40px;
+        background-color: var(--brand-bg-page);
+        color: var(--text-main);
+        line-height: 1.6;
+      }
+
+      /* Page Layout */
+      .page {
+        background: white;
+        padding: 40px;
+        margin-bottom: 40px;
+        box-shadow: 0 4px 12px rgba(54, 77, 117, 0.1); /* Subtle blue shadow */
+        border-radius: 8px;
+        page-break-after: always;
+        position: relative;
+        border: 1px solid var(--brand-bg-subtle);
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+        margin-bottom: 0;
+      }
+
+      /* Typography */
+      h1 {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--brand-secondary);
+        border-bottom: 2px solid var(--brand-primary);
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--brand-secondary);
+        margin-top: 25px;
+        margin-bottom: 15px;
+        border-left: 4px solid var(--brand-primary);
+        padding-left: 10px;
+      }
+
+      h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--brand-link);
+        margin-top: 15px;
+        margin-bottom: 10px;
+      }
+
+      p {
+        font-size: 13px;
+        margin-bottom: 10px;
+        color: var(--brand-dark);
+      }
+
+      /* Components */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .kpi-card {
+        background: var(--brand-bg-card); /* Blue 100 */
+        border: 1px solid var(--brand-bg-subtle); /* Blue 200 */
+        border-radius: 6px;
+        padding: 15px;
+        text-align: center;
+      }
+
+      .kpi-title {
+        font-size: 13px;
+        color: var(--brand-secondary);
+        margin-bottom: 5px;
+        font-weight: 600;
+      }
+
+      .kpi-value {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--brand-primary);
+      }
+
+      .kpi-sub {
+        font-size: 11px;
+        color: var(--brand-secondary);
+        opacity: 0.8;
+      }
+
+      .insight-box {
+        background: linear-gradient(135deg, #e8f0fe, #f4f8ff); /* Gradient background */
+        border-left: 4px solid var(--brand-primary);
+        border-right: 1px solid var(--brand-bg-subtle);
+        border-top: 1px solid var(--brand-bg-subtle);
+        border-bottom: 1px solid var(--brand-bg-subtle);
+        padding: 15px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+      }
+
+      .insight-title {
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--brand-primary);
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .insight-list {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+      }
+      .insight-list {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+        list-style: none !important;
+        padding-left: 0 !important;
+      }
+
+      .insight-list li::marker {
+        content: none;
+      }
+
+      .insight-list li {
+        font-size: 13px;
+        margin-bottom: 6px;
+        padding-left: 15px;
+        position: relative;
+        color: var(--brand-dark);
+      }
+
+      .insight-list li::before {
+        content: '•';
+        color: var(--brand-primary);
+        position: absolute;
+        left: 0;
+        font-weight: bold;
+      }
+
+      .warning-box {
+        background-color: #fffbeb;
+        border: 1px solid #fcd34d;
+        border-radius: 4px;
+        padding: 12px;
+        margin-bottom: 15px;
+        color: #92400e;
+        font-size: 13px;
+      }
+
+      /* Charts */
+      .chart-container {
+        margin: 10px 0 px 0;
+        padding: 20px;
+        background: #fff;
+        border: 1px solid var(--brand-bg-subtle);
+        border-radius: 6px;
+        margin-bottom: 25px;
+      }
+
+      .bar-chart {
+        display: flex;
+        align-items: flex-end;
+        height: 130px;
+        gap: 8px;
+        margin-top: 30px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--brand-bg-subtle);
+        margin-bottom: 10px;
+        margin-left: -px;
+      }
+
+      .bar {
+        flex: 0 0 auto;   /* 기존 flex:1 제거 */
+        width: 100%;      /* bar-item 폭을 꽉 채움 */
+        background-color: var(--brand-primary);
+        border-radius: 2px 2px 0 0;
+        position: relative;
+        min-height: 1px;
+        transition: height 0.3s;
+      }
+
+      .bar:hover {
+        opacity: 0.8;
+      }
+
+      .bar.high {
+        background-color: var(--danger);
+      }
+      .bar.low {
+        background-color: #94a3b8;
+      }
+
+      .bar-item {
+        flex: 1;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
+      .bar-label {
+        font-size: 10px;
+        margin-top: 4px;
+        color: var(--text-sub);
+      }
+
+      .chart-legend {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        font-size: 11px;
+        color: var(--text-sub);
+        margin-top: 5px;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .legend-color {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+      }
+
+      /* Tables */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-bottom: 20px;
+        table-layout: fixed;
+      }
+
+      th {
+        font-size: 12px;
+        background-color: var(--brand-bg-card); /* Blue 100 */
+        text-align: left;
+        padding: 10px;
+        border-bottom: 2px solid var(--brand-bg-subtle);
+        color: var(--brand-secondary);
+        font-weight: 700;
+      }
+
+      td {
+        padding: 10px;
+        border-bottom: 1px solid var(--brand-bg-subtle);
+        color: var(--brand-dark);
+      }
+
+      tr:nth-child(even) {
+        background-color: #fafcff; /* Very light blue tint */
+      }
+
+      /* Header/Footer Info */
+      .doc-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--brand-bg-subtle);
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+
+      .doc-header-title {
+        font-size: 11px;
+        font-weight: 500;
+        color: white; /* Text on gradient */
+        background: linear-gradient(135deg, #5592fe, #5b59f6);
+        padding: 5px 13px;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(68, 128, 240, 0.2);
+      }
+
+      .doc-meta {
+        font-size: 11px;
+        color: var(--brand-secondary);
+        text-align: right;
+      }
+
+      /* Utility */
+      .text-danger {
+        color: var(--danger);
+      }
+      .text-success {
+        color: var(--success);
+      }
+      .text-warning {
+        color: var(--warning);
+      }
+      .text-primary {
+        color: var(--brand-primary);
+      }
+      .text-sub {
+        color: var(--brand-secondary);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 700;
+        color: white;
+      }
+      .bg-primary {
+        background-color: var(--brand-primary);
+      }
+      .bg-danger {
+        background-color: var(--danger);
+      }
+      .bg-success {
+        background-color: var(--success);
+      }
+      .bg-gray {
+        background-color: #64748b;
+      }
+    </style>
+  </head>
+  <body style="">
+    <!-- Cover Page -->
+    <div class="page" style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 600px; padding: 80px; background: linear-gradient(135deg, #f4f8ff 0%, #e8f0fe 100%);">
+      <!-- Logo Image Area -->
+      <div style="margin-bottom: 30px;">
+        <img src="https://i.ifh.cc/O60Q0H.png " alt="ForMe Logo" style="
+          width: 80px;
+          height: 80px;
+          border-radius: 22px;
+          box-shadow: 0 8px 24px rgba(68, 128, 240, 0.3);
+        " data-height-listener-added="true">
+      </div>
+
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-start; width: 100%;">
+        <!-- Title -->
+        <h1 style="
+          font-size: 36px;
+          font-weight: 700;
+          color: var(--brand-secondary);
+          margin-bottom: 15px;
+          border: none;
+          padding: 0;
+          line-height: 1.4;
+        ">
+          [모바일 ForMe]<br>26년 1월 사용자 현황 리포트
+        </h1>
+
+        <!-- Badge -->
+        <div style="
+          display: inline-block;
+          padding: 6px 15px;
+          background: var(--brand-bg-card);
+          border: 1px solid var(--brand-bg-subtle);
+          border-radius: 20px;
+          font-size: 13px;
+          color: var(--brand-primary);
+          font-weight: 600;
+          margin-bottom: 60px;
+          width: fit-content;
+        ">
+          Android
+        </div>
+      </div>
+
+      <!-- Metadata (Right Aligned at Bottom) -->
+      <div style="
+        font-size: 14px;
+        color: var(--brand-dark);
+        line-height: 1;
+        text-align: right;
+        width: 100%;
+        margin-top: auto;
+      ">
+        <div style="margin-bottom: 10px;">
+          <span style="color: var(--brand-secondary); font-weight: 600;">
+            기준기간
+          </span> : 2026.01.01 ~ 2026.01.31
+        </div>
+        
+        <div style="margin-bottom: 10px;">
+          <span style="color: var(--brand-secondary); font-weight: 600;">
+            작성자
+          </span>
+          <span style="color: var(--brand-dark);"> 
+            : ERP모바일시스템설계Cell 김영진</span>
+          </div>
+
+        <div style="margin-bottom: 10px;">
+          <span style="color: var(--brand-secondary); font-weight: 600;">
+            작성일
+          </span>
+          <span style="color: var(--brand-dark);"> 
+            : 2026.02.12</span>
+          </div>
+      </div>
+    </div>
+
+
+    <!-- Page 1: Executive Summary -->
+    <div class="page">
+      <div class="doc-header">
+        <div class="doc-header-title">[모바일 ForMe] 26년 1월 사용자 현황 리포트</div>
+        <div class="doc-meta">
+          Report Date: 2026.02.12<br>
+          Target: Android Users (Jan 2026)
+        </div>
+      </div>
+
+      <h1>1. Executive Summary (요약)</h1>
+
+      <h3>■ 1월 핵심 KPI</h3>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-title">월 설치 이벤트</div>
+          <div class="kpi-value">411,372건</div>
+          <div class="kpi-sub">일평균 13,270건</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">순증 사용자 (이벤트)</div>
+          <div class="kpi-value text-success">+410,059건</div>
+          <div class="kpi-sub">설치 대비 이탈 미미</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">월 MAU (월말)</div>
+          <div class="kpi-value">12,432명</div>
+          <div class="kpi-sub">실 사용자 규모</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">일평균 DAU</div>
+          <div class="kpi-value">4,782명</div>
+          <div class="kpi-sub">일일 활성 사용자</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Stickiness (DAU/MAU)</div>
+          <div class="kpi-value">38.5%</div>
+          <div class="kpi-sub">업무 루틴 정착도</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">안정성 (크래시율)</div>
+          <div class="kpi-value text-success">0.084%</div>
+          <div class="kpi-sub">매우 안정적</div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <span class="insight-title">💡 1월 핵심 인사이트 (Key Takeaways)</span>
+        <ul class="insight-list">
+          <li>
+            <strong>설치 이벤트 폭증 vs 실사용 괴리:</strong> 월 41만 건의 설치 이벤트가 발생했으나, 실제 MAU는 1.2만 명
+            수준입니다. 이는 신규 유입보다는 기존 기기에서의 재설치, 업데이트, 또는 MDM(단말관리) 정책에 의한 자동
+            재설치 이벤트가 대다수 포함된 것으로 추정됩니다.
+          </li>
+          <li>
+            <strong>안정적인 업무 루틴 정착:</strong> DAU/MAU 비율(Stickiness)이 38.5%로, 월 사용자 10명 중 약 4명이
+            매일 앱을 실행하고 있습니다. 이는 B2B 근태 관리 앱으로서 필수 사용성이 확보되었음을 의미합니다.
+          </li>
+          <li>
+            <strong>안정성 지표 우수:</strong> 비정상 종료율이 0.1% 미만(0.084%)으로 관리되고 있어 앱 안정성은 매우
+            우수한 상태입니다. 다만 특정 단말에서의 집중 발생 여부는 지속적인 모니터링이 필요합니다.
+          </li>
+        </ul>
+      </div>
+
+      <h3>■ 리포트 개요</h3>
+      <p>
+        본 리포트는 2026년 1월 Android 앱 데이터를 기반으로 작성되었습니다. 설치/제거는 이벤트 기준이며, 활성
+        사용자(DAU/MAU)는 순수 사용자(Unique User) 기준입니다. 리텐션 데이터는 측정 방식의 특이점으로 인해 참고 지표로만
+        활용합니다.
+      </p>
+    </div>
+
+    <!-- Page 2: 유입 분석 -->
+    <div class="page">
+      <div class="doc-header">
+        <div class="doc-header-title">[모바일 ForMe] 26년 1월 사용자 현황 리포트</div>
+        <div class="doc-meta">Data Source: Google Play Console</div>
+      </div>
+
+      <h1>2. 유입 분석 (설치 이벤트)</h1>
+
+      <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr)">
+        <div class="kpi-card">
+          <div class="kpi-title">월 총 설치 이벤트</div>
+          <div class="kpi-value">411,372건</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">일 평균 설치 이벤트</div>
+          <div class="kpi-value">13,270건</div>
+        </div>
+      </div>
+
+      <h3>■ 일별 설치 이벤트 추이</h3>
+      <div class="chart-container">
+        <div class="bar-chart">
+          <div class="bar-item">
+            <div class="bar" style="height: 74%"></div>
+            <div class="bar-label">01</div>
+          </div>
+          <div class="bar-item">
+              <div class="bar" style="height: 75%"></div>
+              <div class="bar-label">02</div>
+            </div>
+          <div class="bar-item">
+            <div class="bar high" style="height: 76%; background-color: #4480f0;"></div>
+            <div class="bar-label">03</div>
+          </div>
+          <div class="bar-item">
+              <div class="bar" style="height: 78%"></div>
+              <div class="bar-label">04</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 80%"></div>
+              <div class="bar-label">05</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 88%"></div>
+              <div class="bar-label">06</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 89%"></div>
+              <div class="bar-label">07</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 90%"></div>
+              <div class="bar-label">08</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar high" style="height: 90%; background-color: #4480f0;"></div>
+              <div class="bar-label">09</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 90%"></div>
+              <div class="bar-label">10</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 90%"></div>
+              <div class="bar-label">11</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 91%"></div>
+              <div class="bar-label">12</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 92%"></div>
+              <div class="bar-label">13</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar high" style="height: 92%; background-color: #4480f0;"></div>
+              <div class="bar-label">14</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 93%"></div>
+              <div class="bar-label">15</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 93%"></div>
+              <div class="bar-label">16</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 93%"></div>
+              <div class="bar-label">17</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 94%"></div>
+              <div class="bar-label">18</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 95%"></div>
+              <div class="bar-label">19</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 96%"></div>
+              <div class="bar-label">20</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 96%"></div>
+              <div class="bar-label">21</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 97%"></div>
+              <div class="bar-label">22</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 97%"></div>
+              <div class="bar-label">23</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 97%"></div>
+              <div class="bar-label">24</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 98%"></div>
+              <div class="bar-label">25</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 98%"></div>
+              <div class="bar-label">26</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 99%"></div>
+              <div class="bar-label">27</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 100%"></div>
+              <div class="bar-label">28</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 100%"></div>
+              <div class="bar-label">29</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 100%"></div>
+              <div class="bar-label">30</div>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height: 100%"></div>
+              <div class="bar-label">31</div>
+            </div>
+
+          </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: var(--brand-primary)"></div>
+            일반 설치 이벤트
+          </div>
+          <div class="legend-item">
+          </div>
+        </div>
+      </div>
+
+      <h3>■ 분석 및 해석</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th style="width: 15%; text-align: center;">구분</th>
+            <th style="width: 85%; text-align: center;">분석 내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>이벤트 성격</strong></td>
+            <td>
+              설치 수는 '신규 유저'가 아닌 <strong>'설치 행위(Event)'</strong> 횟수입니다. 1월 총 41만 건의 설치는 실제
+              임직원 수(MAU 1.2만)를 크게 상회하므로, 대규모 업데이트나 자동 배포 시스템 동작이 있었음을 시사합니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>스파이크 원인</strong></td>
+            <td>
+              특정 일자에 설치가 급증하는 패턴(Spike)은 주로 <strong>앱 강제 업데이트</strong> 또는
+              <strong>신규 입사자 일괄 단말 지급(MDM 등록)</strong> 시기에 발생합니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>운영 시사점</strong></td>
+            <td>
+              설치 이벤트 급증 시 서버 부하 모니터링이 필수적입니다. 현재 수치는 마케팅 성과가 아닌 '운영/배포 이슈'의
+              지표로 해석해야 합니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Page 3: 이탈 분석 -->
+    <div class="page">
+      <div class="doc-header">
+        <div class="doc-header-title">[모바일 ForMe] 26년 1월 사용자 현황 리포트</div>
+        <div class="doc-meta">Data Source: Google Play Console</div>
+      </div>
+
+      <h1>3. 이탈 분석 (제거 이벤트)</h1>
+
+      <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr)">
+        <div class="kpi-card">
+          <div class="kpi-title">월 제거 누적 이벤트</div>
+          <div class="kpi-value text-danger">1,313건</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">일 평균 제거</div>
+          <div class="kpi-value">42.35건</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">순증 사용자 (이벤트)</div>
+          <div class="kpi-value text-success">410,059건</div>
+        </div>
+      </div>
+
+      <h3>■ 제거율 분석</h3>
+      <div class="chart-container">
+        <div style="font-size: 12px; margin-bottom: px; text-align: right">(단위: 건수)</div>
+        <div class="bar-chart">
+          <div class="bar-item">
+          <div class="bar low" style="height: 19.6%"></div>
+          <div class="bar-label">01</div> 
+        </div>
+          <div class="bar-item">
+          <div class="bar low" style="height: 8.9%"></div>
+          <div class="bar-label">04</div> 
+        </div>
+          <div class="bar-item">
+          <div class="bar low" style="height: 12.8%"></div>
+          <div class="bar-label">06</div> 
+        </div>
+          <div class="bar-item">
+          <div class="bar low" style="height: 19%"></div>
+          <div class="bar-label">07</div> 
+        </div>
+           <div class="bar-item">
+          <div class="bar low" style="height: 15%"></div>
+          <div class="bar-label">12</div> 
+        </div>
+          <div class="bar-item">
+          <div class="bar low" style="height: 12%"></div>
+          <div class="bar-label">15</div> 
+        </div>
+          <div class="bar-item">
+          <div class="bar low" style="height: 14%"></div>
+          <div class="bar-label">19</div> 
+        </div>
+          <div class="bar-item">
+          <div class="bar low" style="height: 11%"></div>
+          <div class="bar-label">22</div> 
+        </div>
+          <div class="bar-item">
+          <div class="bar low" style="height: 13%"></div>
+          <div class="bar-label">26</div> 
+        </div>
+          <div class="bar-item">
+          <div class="bar low" style="height: 7%"></div>
+          <div class="bar-label">31</div> 
+        </div>
+      </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: #94a3b8"></div>
+            일별 제거 이벤트
+          </div>
+          <div class="legend-item">
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <span class="insight-title">💡 이탈 분석 인사이트</span>
+        <ul class="insight-list">
+          <li>
+            <strong>매우 낮은 제거율:</strong> 설치 대비 제거 비율이 극히 낮습니다(월 누적 1,300건 수준). 이는 업무용 필수
+            앱(B2B)의 특성상 사용자의 자발적 삭제가 제한적이기 때문입니다.
+          </li>
+          <li>
+            <strong>순증의 의미:</strong> 순증 수치(41만)는 실제 유저 증가가 아닌 '설치 이벤트의 잔존'을 의미합니다.
+            제거가 적다는 것은 긍정적이나, 설치 모수가 과대 계상되어 있어 순증 수치 자체를 성장 지표로 보기는 어렵습니다.
+          </li>
+          <li>
+            <strong>특이 사항:</strong> 제거 스파이크가 발생하는 날은 퇴사자 일괄 처리일 또는 단말기 교체 주기와 연관될
+            가능성이 높으므로, 해당 일자의 CS 문의 내역과 교차 확인이 필요합니다.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Page 4: 활성 사용자 분석 -->
+    <div class="page">
+      <div class="doc-header">
+        <div class="doc-header-title">[모바일 ForMe] 26년 1월 사용자 현황 리포트</div>
+        <div class="doc-meta">Data Source: Google Play Console</div>
+      </div>
+
+      <h1>4. 활성 사용자 분석 (DAU)</h1>
+
+      <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr)">
+        <div class="kpi-card">
+          <div class="kpi-title">일별 DAU 합계 (월간 누적)</div>
+          <div class="kpi-value">148,257명</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">일 평균 DAU</div>
+          <div class="kpi-value">4,782.48명</div>
+        </div>
+      </div>
+
+      <h3>■ 일별 DAU 추이 및 패턴</h3>
+      <div class="chart-container">
+        <div class="bar-chart">
+          <div class="bar-item">
+            <div class="bar" style="height: 71%; background-color: #94a3b8;"></div>
+            <div class="bar-label">01</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 49%"></div>
+            <div class="bar-label">02</div>
+          </div>
+                    <div class="bar-item">
+            <div class="bar" style="height: 31%; background-color: #94a3b8;"></div>
+            <div class="bar-label">03</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 82%; background-color: #94a3b8;"></div>
+            <div class="bar-label">04</div>
+          </div>
+                    <div class="bar-item">
+            <div class="bar" style="height: 85%"></div>
+            <div class="bar-label">05</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 83%"></div>
+            <div class="bar-label">06</div>
+          </div>
+                    <div class="bar-item">
+            <div class="bar" style="height: 82%"></div>
+            <div class="bar-label">07</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 87%"></div>
+            <div class="bar-label">08</div>
+          </div>
+                    <div class="bar-item">
+            <div class="bar" style="height: 55%"></div>
+            <div class="bar-label">09</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 29%; background-color: #94a3b8;"></div>
+            <div class="bar-label">10</div>
+          </div>
+                    <div class="bar-item">
+            <div class="bar" style="height: 77%; background-color: #94a3b8;"></div>
+            <div class="bar-label">11</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 82%"></div>
+            <div class="bar-label">12</div>
+          </div>
+                    <div class="bar-item">
+            <div class="bar" style="height: 82%"></div>
+            <div class="bar-label">13</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 85%"></div>
+            <div class="bar-label">14</div>
+          </div>
+                    <div class="bar-item">
+            <div class="bar" style="height: 82%"></div>
+            <div class="bar-label">15</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 56%"></div>
+            <div class="bar-label">16</div>
+          </div>
+                    <div class="bar-item">
+            <div class="bar" style="height: 30%; background-color: #94a3b8;"></div>
+            <div class="bar-label">17</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 86%; background-color: #94a3b8;"></div>
+            <div class="bar-label">18</div>
+          </div>
+                    <div class="bar-item">
+            <div class="bar" style="height: 94%"></div>
+            <div class="bar-label">19</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 93%"></div>
+            <div class="bar-label">20</div>
+          </div>
+                    <div class="bar-item">
+            <div class="bar" style="height: 92%"></div>
+            <div class="bar-label">21</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 100%"></div>
+            <div class="bar-label">22</div>
+          </div>
+                    <div class="bar-item">
+            <div class="bar" style="height: 64%"></div>
+            <div class="bar-label">23</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 35; background-color: #94a3b8;"></div>
+            <div class="bar-label">24</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 87%; background-color: #94a3b8;"></div>
+            <div class="bar-label">25</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 93%"></div>
+            <div class="bar-label">26</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 92%"></div>
+            <div class="bar-label">27</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 90%"></div>
+            <div class="bar-label">28</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 95%"></div>
+            <div class="bar-label">29</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 61%"></div>
+            <div class="bar-label">30</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar" style="height: 35%; "></div>
+            <div class="bar-label">31</div>
+          </div>
+
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: var(--brand-primary)"></div>
+            평일(업무일)
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #94a3b8"></div>
+            주말/휴일
+          </div>
+          <div class="legend-item">
+          </div>
+        </div>
+      </div>
+
+      <h3>■ 요일별 평균 DAU 분석</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th style="width: 13%; text-align: center;">구분</th>
+            <th style="width: 31%; text-align: center;">패턴 특징</th>
+            <th style="width: 55%; text-align: center;">운영 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>주중 (월~금)</strong></td>
+            <td>안정적으로 4,500 ~ 5,000명 대 유지</td>
+            <td>출근 시간(08:00~09:00) 트래픽 집중에 대비한 서버 안정성 확보 필수</td>
+          </tr>
+          <tr>
+            <td><strong>주말 (토~일)</strong></td>
+            <td>급격한 감소 (정상 패턴)</td>
+            <td>주말 근무자 또는 당직자를 위한 최소한의 모니터링 유지</td>
+          </tr>
+          <tr>
+            <td><strong>변동성</strong></td>
+            <td>주중 특정 요일 급락 시 '장애' 의심</td>
+            <td>DAU 급락 시 푸시 발송 실패, 로그인 서버 오류 등 즉각 점검 필요</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Page 5: 정착도 분석 -->
+    <div class="page">
+      <div class="doc-header">
+        <div class="doc-header-title">[모바일 ForMe] 26년 1월 사용자 현황 리포트</div>
+        <div class="doc-meta">Data Source: Google Play Console</div>
+      </div>
+
+      <h1>5. 정착도 분석 (MAU &amp; Stickiness)</h1>
+
+      <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr)">
+        <div class="kpi-card">
+          <div class="kpi-title">월 MAU (월말 기준)</div>
+          <div class="kpi-value">12,432명</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">DAU / MAU (Stickiness)</div>
+          <div class="kpi-value text-primary">38.47%</div>
+        </div>
+      </div>
+
+      <h3>■ Stickiness (고착도) 해석</h3>
+      <div class="chart-container" style="display: flex; align-items: center; justify-content: center; height: 120px">
+        <div style="
+            width: 100%;
+            max-width: 400px;
+            height: 30px;
+            background: var(--brand-bg-subtle);
+            border-radius: 15px;
+            position: relative;
+          ">
+          <div style="
+              width: 38.5%;
+              height: 100%;
+              background: var(--brand-primary);
+              border-radius: 15px;
+              display: flex;
+              align-items: center;
+              justify-content: flex-end;
+              padding-right: 10px;
+              color: white;
+              font-weight: bold;
+              font-size: 12px;
+            ">
+            38.47%
+          </div>
+        </div>
+      </div>
+      <p style="text-align: center; font-size: 12px; color: var(--text-sub)">
+        Global SaaS Average: ~13% | <strong>Excellent B2B: &gt;30%</strong>
+      </p>
+
+      <div class="insight-box">
+        <span class="insight-title">💡 업무 루틴 정착도 평가</span>
+        <ul class="insight-list">
+          <li>
+            <strong>건강한 사용성:</strong> 38.47%의 고착도는
+            <strong>"월 사용자 10명 중 약 4명이 매일 앱을 켠다"</strong>는 의미입니다. 이는 일반적인 유틸리티 앱 대비
+            매우 높은 수치이며, 업무용 앱으로서의 강제성과 필요성이 잘 반영된 결과입니다.
+          </li>
+          <li>
+            <strong>성장성 판단:</strong> MAU(12,432)는 현재 우리 서비스가 커버하고 있는 실제 임직원 규모를 나타냅니다.
+            이 수치가 전월 대비 증가했는지 여부가 비즈니스 확장의 핵심 지표가 됩니다.
+          </li>
+          <li>
+            <strong>이상 징후 체크:</strong> 만약 MAU는 증가하는데 Stickiness가 하락한다면, "도입은 했으나 실제
+            사용(출퇴근 체크 등)을 하지 않는 유령 유저"가 늘어나고 있다는 신호일 수 있습니다.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Page 6: 리텐션 분석 -->
+    <div class="page">
+      <div class="doc-header">
+        <div class="doc-header-title">[모바일 ForMe] 26년 1월 사용자 현황 리포트</div>
+        <div class="doc-meta">Data Source: Google Play Console</div>
+      </div>
+
+      <h1>6. 리텐션 분석 (참고 지표)</h1>
+
+      <div class="warning-box">
+        <strong>⚠️ 데이터 해석 주의:</strong>
+        현재 리텐션 데이터는 "설치 이벤트 대비 유지 사용자 수"로 계산되어, 실제 코호트(Cohort) 기준 유지율과 다를 수
+        있습니다. 특히 분모(설치 수)가 과대 계상되어 있어 비율(%)이 매우 낮게(0.34%) 보입니다. 절대적인 수치보다는
+        <strong>'유지 사용자 수(절대값)'의 추이</strong>를 참고용으로만 활용하시기 바랍니다.
+      </div>
+
+      <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr)">
+        <div class="kpi-card">
+          <div class="kpi-title">D7 유지 사용자 수 (Count)</div>
+          <div class="kpi-value">1,386명</div>
+          <div class="kpi-sub">설치 7일 후 재방문</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">참고 유지 비율 (이벤트 기반)</div>
+          <div class="kpi-value text-sub">0.34%</div>
+          <div class="kpi-sub">*분모(설치) 과대로 인한 왜곡</div>
+        </div>
+      </div>
+
+      <h3>■ 유지 사용자 수 추이</h3>
+      <div class="chart-container">
+        <div class="bar-chart">
+        <div class="bar-item">
+          <div class="bar" style="height: 7%; background-color: var(--warning)"></div>
+          <div class="bar-label">01</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar" style="height: 11%; background-color: var(--warning)"></div>
+          <div class="bar-label">02</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar" style="height: 8%; background-color: var(--warning)"></div>
+          <div class="bar-label">03</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar" style="height: 90%; background-color: var(--warning)"></div>
+          <div class="bar-label">04</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 76%; background-color: var(--warning)"></div>
+          <div class="bar-label">05</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 23%; background-color: var(--warning)"></div>
+          <div class="bar-label">06</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 92%; background-color: var(--warning)"></div>
+          <div class="bar-label">07</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 96%; background-color: var(--warning)"></div>
+          <div class="bar-label">08</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 13%; background-color: var(--warning)"></div>
+          <div class="bar-label">09</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 29%; background-color: var(--warning)"></div>
+          <div class="bar-label">10</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 88%; background-color: var(--warning)"></div>
+          <div class="bar-label">11</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 73%; background-color: var(--warning)"></div>
+          <div class="bar-label">12</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 120%; background-color: var(--warning)"></div>
+          <div class="bar-label">13</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 93%; background-color: var(--warning)"></div>
+          <div class="bar-label">14</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 22%; background-color: var(--warning)"></div>
+          <div class="bar-label">15</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 8%; background-color: var(--warning)"></div>
+          <div class="bar-label">16</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 12%; background-color: var(--warning)"></div>
+          <div class="bar-label">17</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 43%; background-color: var(--warning)"></div>
+          <div class="bar-label">18</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 48%; background-color: var(--warning)"></div>
+          <div class="bar-label">19</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 92%; background-color: var(--warning)"></div>
+          <div class="bar-label">20</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 62%; background-color: var(--warning)"></div>
+          <div class="bar-label">21</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 33%; background-color: var(--warning)"></div>
+          <div class="bar-label">22</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 7%; background-color: var(--warning)"></div>
+          <div class="bar-label">23</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 26%; background-color: var(--warning)"></div>
+          <div class="bar-label">24</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 55%; background-color: var(--warning)"></div>
+          <div class="bar-label">25</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 33%; background-color: var(--warning)"></div>
+          <div class="bar-label">26</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 24%; background-color: var(--warning)"></div>
+          <div class="bar-label">27</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 38%; background-color: var(--warning)"></div>
+          <div class="bar-label">28</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 17%; background-color: var(--warning)"></div>
+          <div class="bar-label">29</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 2%; background-color: var(--warning)"></div>
+          <div class="bar-label">30</div>
+        </div>
+                <div class="bar-item">
+          <div class="bar" style="height: 11%; background-color: var(--warning)"></div>
+          <div class="bar-label">31</div>
+        </div>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: var(--warning)"></div>
+            일별 유지 사용자 수
+          </div>
+        </div>
+      </div>
+
+      <h3>■ 개선 권장 사항</h3>
+      <p>
+        정확한 리텐션 분석을 위해 다음 달부터는 <strong>'신규 설치자 코호트(Cohort)'</strong> 기준의 데이터 집계가
+        필요합니다.
+        <br>
+        <em>예: 1월 1일에 처음 앱을 실행한 유저(100명) 중 1월 8일에 다시 온 유저(60명) = Day 7 Retention 60%</em>
+      </p>
+    </div>
+
+    <!-- Page 7: 안정성 분석 -->
+    <div class="page">
+      <div class="doc-header">
+        <div class="doc-header-title">[모바일 ForMe] 26년 1월 사용자 현황 리포트</div>
+        <div class="doc-meta">Data Source: Google Play Console</div>
+      </div>
+
+      <h1>7. 안정성 분석 (크래시)</h1>
+
+      <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr)">
+        <div class="kpi-card">
+          <div class="kpi-title">비정상 종료 이벤트 수</div>
+          <div class="kpi-value text-danger">125건</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">비정상 종료율 (크래시/DAU)</div>
+          <div class="kpi-value text-success">0.084%</div>
+          <div class="kpi-sub">목표치(1.0% 미만) 달성</div>
+        </div>
+      </div>
+
+      <h3>■ 단말기별 Top 5 기여도</h3>
+      <div class="chart-container" style="padding: 20px">
+        <!-- Simple horizontal bar chart simulation -->
+        <div style="margin-bottom: 10px">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 2px">
+            <span>Galaxy S24 (Android 15)</span>
+            <span>32건</span>
+          </div>
+          <div style="width: 100%; background: var(--brand-bg-subtle); height: 10px; border-radius: 5px">
+            <div style="width: 60%; background: var(--danger); height: 100%; border-radius: 5px"></div>
+          </div>
+        </div>
+        <div style="margin-bottom: 10px">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 2px">
+            <span>Galaxy Z Flip 5</span>
+            <span>28건</span>
+          </div>
+          <div style="width: 100%; background: var(--brand-bg-subtle); height: 10px; border-radius: 5px">
+            <div style="width: 50%; background: var(--danger); height: 100%; border-radius: 5px"></div>
+          </div>
+        </div>
+        <div style="margin-bottom: 10px">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 2px">
+            <span>Galaxy A series</span>
+            <span>15건</span>
+          </div>
+          <div style="width: 100%; background: var(--brand-bg-subtle); height: 10px; border-radius: 5px">
+            <div style="width: 30%; background: var(--danger); height: 100%; border-radius: 5px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <span class="insight-title">💡 안정성 평가</span>
+        <p>
+          전체 크래시율 0.084%는 매우 안정적인 수치입니다. 하지만 출퇴근 체크와 같은
+          <strong>핵심 기능(Critical Path)</strong> 수행 도중 발생하는 크래시는 단 1건이라도 사용자 경험에 치명적입니다.
+          상위 발생 단말(최신 기종 또는 저사양 보급형 기기)에 대한 호환성 테스트 강화가 필요합니다.
+        </p>
+      </div>
+    </div>
+
+    <!-- Page 8: 핵심 성공지표 관점 -->
+    <div class="page">
+      <div class="doc-header">
+        <div class="doc-header-title">[모바일 ForMe] 26년 1월 사용자 현황 리포트</div>
+        <div class="doc-meta">Data Source: Analysis Proposal</div>
+      </div>
+
+      <h1>8. 핵심 성공지표 관점 및 제언</h1>
+
+      <h3>■ 현재 데이터의 한계</h3>
+      <p>
+        현재 제공된 데이터는 <strong>'설치, 실행, 종료'와 같은 기본적인 시스템 이벤트</strong> 위주입니다. 우리 서비스의 본질적인 성공
+        지표인 <strong>'실제 업무(근태) 처리'</strong> 여부는 현재 데이터만으로는 파악할 수 없습니다.
+      </p>
+
+      <h3>■ 다음 달(2월) 리포트 추가 필요 지표</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th style="width: 15%; text-align: center;">지표명</th>
+            <th style="width: 30%; text-align: center;">정의 및 목적</th>
+            <th style="width: 30%; text-align: center;">기대효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>출퇴근 수행률</strong><br>(Check-in Rate)</td>
+            <td>DAU 중 실제 출/퇴근 버튼을 클릭하여 성공한 유저 비율</td>
+            <td>단순 앱 실행이 아닌, '유효 사용' 여부 판단 가능</td>
+          </tr>
+          <tr>
+            <td><strong>휴가 신청 전환율</strong><br>(Leave Conversion)</td>
+            <td>휴가 메뉴 진입 유저 대비 신청 완료 유저 비율</td>
+            <td>휴가 신청 UX/UI의 불편함이나 오류 탐지</td>
+          </tr>
+          <tr>
+            <td><strong>근무시간 동의율</strong><br>(Consent Rate)</td>
+            <td>대상자 중 기한 내 근무시간 확정/동의 완료 비율</td>
+            <td>HR 운영 효율성 측정 및 미동의자 타겟 푸시 전략 수립</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="insight-box">
+        <span class="insight-title">🛠️ 로깅(Logging) 개선 제안</span>
+        <p>
+          개발팀에 <strong>[User Action Log]</strong> 추가를 요청해야 합니다. 단순 페이지 뷰(PV)가 아닌, '버튼 클릭
+          성공/실패' 및 'API 응답 코드'를 로그에 포함시켜야 비즈니스 성과를 측정할 수 있습니다.
+        </p>
+      </div>
+    </div>
+
+    <!-- Page 9: Action Items -->
+    <div class="page">
+      <div class="doc-header">
+        <div class="doc-header-title">[모바일 ForMe] 26년 1월 사용자 현황 리포트</div>
+        <div class="doc-meta">Next Step Plan</div>
+      </div>
+
+      <h1>9. Action Items (다음 단계)</h1>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th style="width: 15%; text-align: center;">우선순위</th>
+            <th style="width: 30%; text-align: center;">과제 (Task)</th>
+            <th style="width: 15%; text-align: center;">담당 부서</th>
+            <th style="width: 15%; text-align: center;">기한</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge bg-danger">High</span></td>
+            <td><strong>핵심 행동 로그(Event Log) 설계 및 심기</strong><br>➔ 출퇴근, 휴가신청, 동의 완료 이벤트</td>
+            <td>기획 / 개발팀</td>
+            <td>2월 3주차</td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-primary">Medium</span></td>
+            <td><strong>단말별 크래시 상세 분석</strong><br>➔ Top 5 기종 집중 QA 진행</td>
+            <td>QA / 개발팀</td>
+            <td>2월 4주차</td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-primary">Medium</span></td>
+            <td><strong>설치/제거 스파이크 원인 파악</strong><br>➔ 특정 일자 MDM 정책 배포 이력 대조</td>
+            <td>운영팀 / 고객사</td>
+            <td>상시</td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-gray">Low</span></td>
+            <td><strong>코호트 리텐션 대시보드 구축</strong><br>➔ 정확한 재방문율 측정을 위한 쿼리 개선</td>
+            <td>데이터 분석</td>
+            <td>3월 1주차</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="
+          margin-top: 40px;
+          padding: 20px;
+          border: 2px dashed var(--brand-bg-subtle);
+          border-radius: 8px;
+          text-align: center;
+        ">
+        <h3 style="margin-top: 0; color: var(--text-main)">📝 부록: 용어 설명</h3>
+        <div style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            text-align: left;
+            font-size: 12px;
+            color: var(--text-sub);
+          ">
+          <div>
+            <strong>• DAU (Daily Active Users):</strong> 하루 동안 앱을 1회 이상 실행한 순수 사용자 수<br>
+            <strong>• MAU (Monthly Active Users):</strong> 한 달 동안 앱을 1회 이상 실행한 순수 사용자 수<br>
+            <strong>• Stickiness (고착도):</strong> 일평균 DAU / 월간 MAU. 사용자의 재방문 빈도를 나타내는 지표
+          </div>
+          <div>
+            <strong>• 순증 (Net Growth):</strong> 설치 수 - 제거 수. (본 리포트에서는 이벤트 기준)<br>
+            <strong>• 크래시 (Crash):</strong> 앱이 비정상적으로 강제 종료된 현상<br>
+            <strong>• 이벤트 (Event):</strong> 사용자 1명이 아닌, 발생한 행동의 횟수 (중복 포함)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back Cover Page -->
+    <div class="page" style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 600px; padding: 80px; text-align: center; background: linear-gradient(135deg, #f4f8ff 0%, #e8f0fe 100%);">
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%;">
+        <!-- Closing Message -->
+        <div style="margin-bottom: 80px;">
+          <h2 style="
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--brand-secondary);
+            margin-bottom: 20px;
+            border: none;
+          ">
+            감사합니다
+          </h2>
+          <p style="font-size: 14px; color: var(--brand-dark); line-height: 1.8; margin-bottom: 0;">
+            본 리포트에 대한 문의사항이나 추가 분석이 필요하신 경우<br>
+            언제든지 연락 주시기 바랍니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Footer Info -->
+      <div style="
+        width: 100%;
+        padding-top: 30px;
+        border-top: 1px solid var(--brand-bg-subtle);
+      ">
+        <div style="font-size: 18px; font-weight: 700; color: var(--brand-primary); margin-bottom: 10px;">
+          모바일 ForMe
+        </div>
+        <div style="font-size: 13px; color: var(--brand-secondary); line-height: 1.8;">ERP개발2Unit&nbsp;<span style="color: var(--brand-secondary); background-color: initial;">ERP모바일시스템설계Cell</span></div><div style="font-size: 13px; color: var(--brand-secondary); line-height: 1.8;">© DOUZONE</div>
+      </div>
+    </div>
+  
+
+</body></html>
